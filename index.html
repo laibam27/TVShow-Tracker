@@ -240,6 +240,110 @@
     </div>
   </div>
 
+  <!-- Show detail modal -->
+  <div id="detail-modal" class="modal-backdrop" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="modal-head">
+        <span class="modal-kicker" id="detail-network"></span>
+        <button id="close-detail-btn" type="button" class="icon-close" aria-label="Close">&times;</button>
+      </div>
 
+      <div class="detail-top">
+        <div id="detail-poster" class="detail-poster"></div>
+        <div class="detail-meta">
+          <h2 id="detail-title"></h2>
+          <p id="detail-sub" class="muted-text"></p>
+          <p id="detail-summary" class="detail-summary"></p>
+
+          <div class="detail-controls">
+            <label class="inline-field">
+              <span>Status</span>
+              <select id="detail-status">
+                <option value="watching">Watching</option>
+                <option value="plan">Watchlist</option>
+                <option value="completed">Completed</option>
+                <option value="hold">On hold</option>
+              </select>
+            </label>
+
+            <label class="inline-field">
+              <span>Show rating</span>
+              <select id="detail-rating" aria-label="Show rating out of 5">
+                <option value="">Unrated</option>
+                <option value="0.5">0.5 ★</option>
+                <option value="1">1.0 ★</option>
+                <option value="1.5">1.5 ★</option>
+                <option value="2">2.0 ★</option>
+                <option value="2.5">2.5 ★</option>
+                <option value="3">3.0 ★</option>
+                <option value="3.5">3.5 ★</option>
+                <option value="4">4.0 ★</option>
+                <option value="4.5">4.5 ★</option>
+                <option value="5">5.0 ★</option>
+              </select>
+            </label>
+
+            <div class="inline-field" id="detail-list-wrap">
+              <span>Add to list</span>
+              <select id="detail-list-select" aria-label="Add show to a list">
+                <option value="">Choose list...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span id="detail-progress-text">0 / 0 episodes</span>
+              <button id="next-ep-btn" type="button" class="btn btn-coral btn-sm">+ Next episode</button>
+            </div>
+            <div class="progress-track">
+              <div id="detail-progress-bar" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="notes-block">
+        <div class="notes-head">
+          <h3 class="sub-heading">Show note</h3>
+          <button id="save-note-btn" type="button" class="btn btn-outline btn-sm">Log note</button>
+        </div>
+        <textarea id="detail-note" rows="2" placeholder="Overall thoughts on the show so far..."></textarea>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="episodes-block">
+        <div class="episodes-head">
+          <div class="season-picker-row">
+            <h3 class="sub-heading">Episodes</h3>
+            <select id="season-select" aria-label="Choose season"></select>
+          </div>
+          <div class="episode-bulk-actions">
+            <button id="mark-season-btn" type="button" class="text-link">Check whole season</button>
+            <button id="refresh-eps-btn" type="button" class="text-link" hidden>Reload episodes</button>
+          </div>
+        </div>
+        <p id="episodes-status" class="status-line"></p>
+        <div id="episodes-list" class="episodes-list"></div>
+      </div>
+
+      <div class="detail-footer">
+        <button id="remove-show-btn" type="button" class="text-link danger-link">Remove from Watchbook</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet toast for dopamine feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="footer">
+    <p>Watchbook &middot; show data from TVMaze &middot; stored locally in your browser</p>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
