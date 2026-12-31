@@ -25,6 +25,45 @@
   </header>
 
   <main class="container">
+    <!-- Shows view -->
+    <section id="view-shows" class="view">
+      <div class="section-head">
+        <div class="status-tabs" role="tablist" aria-label="Filter shows by status">
+          <button type="button" class="status-tab is-active" data-status="all">All</button>
+          <button type="button" class="status-tab" data-status="watching">Watching</button>
+          <button type="button" class="status-tab" data-status="completed">Completed</button>
+          <button type="button" class="status-tab" data-status="hold">On hold</button>
+        </div>
+        <select id="sort-select" class="sort-select" aria-label="Sort shows">
+          <option value="updated">Recently updated</option>
+          <option value="title">Title (A–Z)</option>
+          <option value="rating">Highest rated</option>
+          <option value="progress">Most progress</option>
+        </select>
+      </div>
+
+      <div id="shows-grid" class="poster-grid"></div>
+
+      <div id="shows-empty" class="empty-state" hidden>
+        <p class="empty-title">No shows here yet.</p>
+        <p class="empty-sub">Search TVMaze to add what you're watching, or add a show manually.</p>
+        <button id="empty-add-btn" type="button" class="btn btn-coral">Add your first show</button>
+      </div>
+    </section>
+
+    <!-- Watchlist view -->
+    <section id="view-watchlist" class="view" hidden>
+      <div class="section-head">
+        <h1 class="view-title">Watchlist</h1>
+        <span id="watchlist-count" class="muted-text"></span>
+      </div>
+      <div id="watchlist-grid" class="poster-grid"></div>
+      <div id="watchlist-empty" class="empty-state" hidden>
+        <p class="empty-title">Nothing saved yet.</p>
+        <p class="empty-sub">Add shows with "Plan to watch" or click "Save to watchlist" inside any show.</p>
+      </div>
+    </section>
+
   </main>
 </body>
 </html>
