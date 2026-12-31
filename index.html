@@ -135,6 +135,67 @@
       </div>
     </section>
 
+    <!-- Profile view -->
+    <section id="view-profile" class="view" hidden>
+      <div class="profile-header">
+        <div id="profile-avatar" class="profile-avatar"></div>
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h1 id="profile-name" class="view-title"></h1>
+            <button id="edit-profile-btn" type="button" class="btn btn-outline btn-sm">Edit profile</button>
+          </div>
+          <p id="profile-handle" class="muted-text"></p>
+          <p id="profile-bio" class="profile-bio"></p>
+        </div>
+      </div>
+
+      <form id="profile-form" class="panel-form" hidden>
+        <div class="field-grid">
+          <label class="field">
+            <span>Display name</span>
+            <input id="profile-name-input" type="text" maxlength="40" required>
+          </label>
+          <label class="field">
+            <span>Handle</span>
+            <input id="profile-handle-input" type="text" maxlength="30" required placeholder="@you">
+          </label>
+        </div>
+        <label class="field">
+          <span>Bio</span>
+          <input id="profile-bio-input" type="text" maxlength="140" placeholder="What kind of shows you love">
+        </label>
+        <div class="color-row">
+          <span class="field-label-inline">Avatar color:</span>
+          <div id="avatar-colors" class="color-swatches"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-coral btn-sm">Save profile</button>
+          <button id="cancel-profile-btn" type="button" class="btn btn-outline btn-sm">Cancel</button>
+        </div>
+      </form>
+
+      <div class="profile-block">
+        <div class="block-head">
+          <h2 class="sub-heading">Favorite 4</h2>
+          <button id="edit-favs-btn" type="button" class="text-link">Choose favorites</button>
+        </div>
+        <div id="favorites-grid" class="fav-grid"></div>
+        <div id="fav-picker" class="fav-picker" hidden>
+          <p class="muted-text">Pick up to 4 shows from your library:</p>
+          <div id="fav-picker-list" class="fav-picker-list"></div>
+          <button id="done-favs-btn" type="button" class="btn btn-outline btn-sm">Done</button>
+        </div>
+      </div>
+
+      <div id="stats-summary" class="stats-grid"></div>
+
+      <div class="stats-block">
+        <h2 class="sub-heading">Genres you watch most</h2>
+        <div id="stats-genres" class="genre-bars"></div>
+      </div>
+    </section>
+  </main>
+
   </main>
 </body>
 </html>
