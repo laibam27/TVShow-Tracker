@@ -26,5 +26,18 @@ const TvApi = (function () {
     });
   }
 
-  return { searchShows };
+  async function fetchEpisodes(tvmazeId) {
+    const res = await fetch(`${BASE}/shows/${encodeURIComponent(tvmazeId)}/episodes`);
+    if (!res.ok) throw new Error("Could not load episodes");
+    const data = await res.json();
+    return data.map((ep) => ({
+      key: `s${ep.season}e${ep.number}`,
+      season: ep.season,
+      number: ep.number,
+      name: ep.name || `Episode ${ep.number}`,
+      airdate: ep.airdate || ""
+    }));
+  }
+
+  return { searchShows, fetchEpisodes };
 })();
