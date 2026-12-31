@@ -196,6 +196,50 @@
     </section>
   </main>
 
-  </main>
+  <!-- Add show modal -->
+  <div id="search-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <div class="modal-head">
+        <h2 id="search-modal-title">Add a show</h2>
+        <button id="close-search-btn" type="button" class="icon-close" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input id="search-input" type="text" placeholder="Search TV shows (ex: Severance, The Bear, Breaking Bad)...">
+        <button type="submit" class="btn btn-coral">Search</button>
+      </form>
+
+      <p id="search-status" class="status-line"></p>
+      <div id="search-results" class="search-results"></div>
+
+      <div class="manual-toggle-row">
+        <button id="toggle-manual-btn" type="button" class="text-link">Or add a show manually</button>
+      </div>
+
+      <form id="manual-form" class="manual-form" hidden>
+        <div class="field-grid">
+          <label class="field">
+            <span>Title</span>
+            <input id="manual-title" type="text" required placeholder="Show title">
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <input id="manual-year" type="number" min="1950" max="2035" placeholder="2024">
+          </label>
+          <label class="field">
+            <span>Genre</span>
+            <input id="manual-genre" type="text" placeholder="Drama, Comedy...">
+          </label>
+          <label class="field">
+            <span>Total episodes</span>
+            <input id="manual-episodes" type="number" min="1" max="1000" value="10">
+          </label>
+        </div>
+        <button type="submit" class="btn btn-outline">Save custom show</button>
+      </form>
+    </div>
+  </div>
+
+
 </body>
 </html>
