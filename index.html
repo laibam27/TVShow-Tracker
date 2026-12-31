@@ -64,6 +64,77 @@
       </div>
     </section>
 
+    <!-- Lists view -->
+    <section id="view-lists" class="view" hidden>
+      <div class="section-head">
+        <h1 class="view-title">Your lists</h1>
+        <button id="new-list-btn" type="button" class="btn btn-coral btn-sm">+ New list</button>
+      </div>
+
+      <form id="list-form" class="panel-form" hidden>
+        <div class="field-grid">
+          <label class="field">
+            <span>List name</span>
+            <input id="list-name-input" type="text" required placeholder="Comfort rewatches, Weekend binges...">
+          </label>
+          <label class="field">
+            <span>Short note (optional)</span>
+            <input id="list-desc-input" type="text" placeholder="What ties these shows together">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-coral btn-sm">Create list</button>
+          <button id="cancel-list-btn" type="button" class="btn btn-outline btn-sm">Cancel</button>
+        </div>
+      </form>
+
+      <div id="lists-container" class="lists-stack"></div>
+      <div id="lists-empty" class="empty-state" hidden>
+        <p class="empty-title">No lists yet.</p>
+        <p class="empty-sub">Group shows however you like — comfort watches, best finales, stuff for later.</p>
+      </div>
+    </section>
+
+    <!-- Diary view -->
+    <section id="view-diary" class="view" hidden>
+      <div class="section-head">
+        <h1 class="view-title">Watch diary</h1>
+        <span id="diary-count" class="muted-text"></span>
+      </div>
+      <div id="diary-list" class="diary-list"></div>
+      <div id="diary-empty" class="empty-state" hidden>
+        <p class="empty-title">Your diary is empty.</p>
+        <p class="empty-sub">Check off an episode, rate it, or leave a quick comment to log it here.</p>
+      </div>
+    </section>
+
+    <!-- Friends view (local preview until backend is connected) -->
+    <section id="view-friends" class="view" hidden>
+      <div class="section-head">
+        <div>
+          <h1 class="view-title">Friends</h1>
+          <span class="muted-text">Local preview — saved in your browser for now until accounts are hooked up.</span>
+        </div>
+      </div>
+
+      <form id="friend-form" class="search-form friend-form" autocomplete="off">
+        <input id="friend-name-input" type="text" placeholder="Name (ex: Maya)">
+        <input id="friend-handle-input" type="text" placeholder="@handle (ex: @mayawatches)">
+        <button type="submit" class="btn btn-coral btn-sm">Add friend</button>
+      </form>
+
+      <div class="two-col">
+        <div>
+          <h2 class="sub-heading section-label">Following</h2>
+          <div id="friends-list" class="friends-stack"></div>
+        </div>
+        <div>
+          <h2 class="sub-heading section-label">Recent activity</h2>
+          <div id="friends-feed" class="diary-list"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 </body>
 </html>
