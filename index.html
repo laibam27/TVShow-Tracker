@@ -234,6 +234,15 @@
             <span>Total episodes</span>
             <input id="manual-episodes" type="number" min="1" max="1000" value="10">
           </label>
+          <label class="field">
+            <span>Add to</span>
+            <select id="manual-status">
+              <option value="watching">Watching</option>
+              <option value="plan">Watchlist</option>
+              <option value="completed">Completed</option>
+              <option value="hold">On hold</option>
+            </select>
+          </label>
         </div>
         <button type="submit" class="btn btn-outline">Save custom show</button>
       </form>
