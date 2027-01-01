@@ -242,3 +242,31 @@ textarea:focus {
 .danger-link:hover {
   color: var(--danger);
 }
+
+/* subtle animations */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ep-flash {
+  0% { background-color: rgba(217, 107, 82, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes bar-glow {
+  0% { filter: brightness(1.35); }
+  100% { filter: brightness(1); }
+}
