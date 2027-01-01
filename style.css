@@ -429,3 +429,98 @@ textarea:focus {
   gap: 8px;
   margin-top: 12px;
 }
+
+/* lists */
+.lists-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.list-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 18px;
+}
+
+.list-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.list-card-head h2 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 19px;
+  font-weight: normal;
+}
+
+.list-desc {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.list-posters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mini-poster-wrap {
+  position: relative;
+  width: 78px;
+}
+
+.mini-poster {
+  width: 78px;
+  aspect-ratio: 2 / 3;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mini-poster.has-img {
+  padding: 0;
+}
+
+.mini-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: #161618;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mini-remove:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
